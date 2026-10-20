@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { CirclePlus, LayoutDashboard, ListTodo, LogOut } from "lucide-react";
+import {
+  CirclePlus,
+  FolderKanban,
+  LayoutDashboard,
+  ListTodo,
+  LogOut,
+} from "lucide-react";
 import Logo from "@/components/Logo";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
@@ -10,6 +16,11 @@ const navigation = [
     href: "/dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/dashboard/projects",
+    label: "Projects",
+    icon: FolderKanban,
   },
   {
     href: "/dashboard/tasks",
