@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
+import AITaskGenerator from "../AITaskGenerator";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -128,7 +129,8 @@ export default async function ProjectPage({ params }: Props) {
           />
         </div>
       </section>
-
+      {/* AI Task Generator */}
+      <AITaskGenerator projectId={project.id} />
       {/* Project board */}
       <section>
         <div className="mb-5">
