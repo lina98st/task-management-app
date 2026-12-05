@@ -6,11 +6,23 @@ import { Sparkles } from "lucide-react";
 import {
   generateProjectTasks,
   saveGeneratedTasks,
+  type GenerateTasksFailure,
   type SuggestedTask,
 } from "./ai-actions";
 
 type Props = {
   projectId: string;
+};
+
+const FAILURE_MESSAGES: Record<GenerateTasksFailure, string> = {
+  LIMIT_REACHED:
+    "You have reached the limit of 5 AI generations per 24 hours. Please try again later.",
+  UNAVAILABLE:
+    "The AI service is busy right now. Please try again in a moment.",
+  TIMEOUT: "The AI service took too long to respond. Please try again.",
+  INVALID_RESPONSE:
+    "The AI returned an unexpected result. Please try again.",
+  FAILED: "Could not generate tasks. Please try again.",
 };
 
 export default function AITaskGenerator({ projectId }: Props) {
@@ -29,9 +41,15 @@ export default function AITaskGenerator({ projectId }: Props) {
     setSelected([]);
 
     try {
-      const suggestions = await generateProjectTasks(projectId);
-      setTasks(suggestions);
-      setSelected(suggestions.map((_, index) => index));
+      const result = await generateProjectTasks(projectId);
+
+      if (!result.ok) {
+        setError(FAILURE_MESSAGES[result.reason]);
+        return;
+      }
+
+      setTasks(result.tasks);
+      setSelected(result.tasks.map((_, index) => index));
     } catch {
       setError("Could not generate tasks. Please try again.");
     } finally {

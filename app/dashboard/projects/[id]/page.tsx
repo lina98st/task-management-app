@@ -5,6 +5,9 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
 import AITaskGenerator from "../AITaskGenerator";
 
+// The AI task generator action may take up to 60 seconds (see GENERATION_DEADLINE_MS).
+export const maxDuration = 60;
+
 type Props = {
   params: Promise<{ id: string }>;
 };
