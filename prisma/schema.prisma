@@ -66,3 +66,9 @@ model Task {
   @@index([projectId])
   @@index([status])
 }
+
+model AiGenerationLimit {
+  userId      String   @id
+  count       Int      @default(0)
+  windowStart DateTime @default(now())
+}
