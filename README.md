@@ -98,6 +98,17 @@ https://task-management-app-cyan-kappa.vercel.app/
 
 ---
 
+## Demo Account
+
+You can try the application without creating an account. Log in with these test credentials:
+
+- Email: `testuser@example.com`
+- Password: `Test12345`
+
+Live application: https://task-management-app-cyan-kappa.vercel.app/
+
+---
+
 ## Getting Started
 
 ### Prerequisites
