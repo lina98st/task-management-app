@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles } from "lucide-react";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import {
   generateProjectTasks,
   saveGeneratedTasks,
@@ -105,9 +105,17 @@ export default function AITaskGenerator({ projectId }: Props) {
           type="button"
           onClick={handleGenerate}
           disabled={loading || saving}
-          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+          aria-busy={loading}
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {loading ? "Generating..." : "Generate tasks"}
+          {loading && (
+            <LoaderCircle
+              size={16}
+              aria-hidden="true"
+              className="animate-spin motion-reduce:animate-none"
+            />
+          )}
+          {loading ? "Generating tasks..." : "Generate tasks"}
         </button>
       </div>
 
